@@ -1,6 +1,6 @@
 ---
 name: choi-code-to-capcut
-description: Dựng video bằng code từ source, kịch bản và mẫu Style, rồi bàn giao dự án CapCut Desktop có các lớp video, chữ, phụ đề, thoại, nhạc và SFX chỉnh sửa được. Dùng khi người dùng yêu cầu đầu ra dự án CapCut thay vì chỉ MP4 hoặc Choi Edittor.
+description: Dựng video bằng code từ source, kịch bản và mẫu Style, rồi bàn giao dự án CapCut Desktop có các lớp video, chữ, phụ đề, thoại, nhạc và SFX chỉnh sửa được. Hỗ trợ chữ gradient theo MP4 và vẫn sửa được. Dùng khi người dùng yêu cầu đầu ra dự án CapCut thay vì chỉ MP4 hoặc Choi Edittor.
 ---
 
 # Dựng bằng code, bàn giao CapCut
@@ -41,6 +41,12 @@ Phân loại từng thao tác trước khi export:
 
 Không gộp toàn bộ thành một MP4 rồi gọi là dự án nhiều lớp. Không biến text thành ảnh/video mặc định. Nếu không thể giữ một phần chỉnh sửa được, mô tả chính xác giới hạn và phương án gần nhất; hỏi khi phải đánh đổi đáng kể yêu cầu của người dùng.
 
+## Chữ gradient vẫn sửa được
+
+Khi MP4 hoặc thiết kế có chữ chuyển màu dọc, dùng ngay [cách xuất gradient đã kiểm chứng trên MAORI V4](references/editable-gradient.md) và [mã tạo cặp clip chữ](scripts/editable_gradient.py). Tạo hai clip ghép song song chứa chữ CapCut, lớp dưới là màu chân chữ, lớp trên dùng mặt nạ Mirror có feather. Chữ đồng màu giữ một lớp. Giữ các từ không nhấn đúng màu riêng của chúng.
+
+Tái sử dụng thông số đã lưu cho cùng kiểu chữ, khổ hình và cấu trúc draft. Bỏ qua vòng thử màu, thử sửa chữ và xuất đoạn mẫu riêng khi đã có kết quả tương thích. Kiểm tra dữ liệu tự động và dùng luôn bản xuất cần giao để đối chiếu. Chỉ hiệu chỉnh phần có sai lệch hoặc kỹ thuật mới. Khi bàn giao, nói rõ cần sửa cùng nội dung ở cả hai lớp.
+
 ## Xuất CapCut bằng code/MCP
 
 Đọc [quy ước kỹ thuật](references/capcut-export.md) khi triển khai export.
@@ -71,7 +77,7 @@ MCP có mask không đồng nghĩa có Auto Cutout. Kiểm tra khả năng thự
 
 - Đối chiếu manifest với timeline: số clip/lớp, source, thời gian, tốc độ, thứ tự chồng và âm thanh.
 - Kiểm tra font tiếng Việt, xuống dòng, vùng an toàn, keyframe, transition, tiếng không nhân đôi, nhạc/SFX và CTA.
-- Mở draft trong CapCut, xác minh media không offline; trên bản thử, đổi một text/font/cỡ, seek qua điểm nối và thử xuất đoạn có kỹ thuật mới. Không sửa thử vào bản người dùng đang chỉnh.
+- Mở draft trong CapCut, kiểm tra liên kết media và tua qua điểm nối. Với kỹ thuật mới hoặc lỗi tương thích chưa rõ, thử sửa chữ và xuất một đoạn ngắn trên bản riêng. Không sửa thử vào bản người dùng đang chỉnh.
 - Validator qua không có nghĩa app đã mở đúng. Nếu chưa thể kiểm tra trong app, ghi rõ “đã tạo/validate, chưa xác minh mở trong CapCut”; không tuyên bố hoàn tất yêu cầu mở được.
 - Bàn giao draft + media/font cần thiết, manifest, SRT nếu có, bản MP4 xem trước nếu tạo và ghi chú ngắn về phần native/phần render sẵn. Ghi phiên bản đã thử và trạng thái kiểm tra.
 - Không gọi gói portable chỉ vì đã zip: kiểm tra lại các đường dẫn bằng bản sao ở vị trí khác, không di chuyển/xóa source thật để thử.

@@ -15,6 +15,8 @@ Các lệnh ghi cùng draft có thể read-modify-write toàn file: chạy tuầ
 
 ## Những chỗ dễ sai
 
+**Chữ chuyển màu dọc** — Áp dụng [gradient hai lớp chữ CapCut](editable-gradient.md) trước khi tạo track. Tái sử dụng cặp clip, màu và thông số tương ứng.
+
 **Text/font:** add_text hiện công bố nội dung, size, màu, alignment và vị trí; không có trường font_path trong schema đã quan sát. Muốn giữ font chính xác phải dùng API khác đã xác minh hoặc adapter patch rich-text trên template đúng phiên bản, làm trên bản staging và validate. Không gửi tham số font không tồn tại. Range rich-text tính theo UTF-16, không dùng số ký tự Python trực tiếp với emoji/ký tự ngoài BMP. Kiểm tra dấu tiếng Việt và xuống dòng thực tế.
 
 **Tọa độ/cỡ:** Choi Edittor dùng pixel canvas; CapCut/API có tọa độ tương đối tâm và keyframe position normalized. Không sao chép nguyên X/Y/size giữa hai hệ. Xác minh phép đổi trục, dấu Y, đơn vị và cỡ chữ bằng một clip test tại tâm/góc trước khi map toàn timeline. Không dùng một hệ số font của video cũ cho mọi font/kích thước.
