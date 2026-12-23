@@ -56,6 +56,18 @@ Một timeline/manifest là nguồn dữ liệu chung cho dựng MP4 và dự á
 - Nhập vào Choi Edittor khi được yêu cầu hoặc thuộc bàn giao đã thống nhất. Xem [tích hợp cục bộ](references/local-workflow.md) trước khi thao tác.
 - CapCut chỉ là nhánh xuất bổ sung khi được yêu cầu: kiểm tra khả năng tương thích và mở lại được. Chỉ tuyên bố thành phần nào sửa được sau khi đã xác minh. Không dùng UI CapCut mặc định cho công việc có thể thực hiện bằng code.
 
+## Lưu dữ liệu từ lúc dựng MP4 để xuất CapCut sau duyệt
+
+Ngay từ lần dựng MP4 đầu tiên, lưu timeline/manifest có phiên bản và ID lớp ổn định làm nguồn chung cho render MP4 và xuất CapCut. Người dùng có thể duyệt MP4 trước rồi mới yêu cầu xuất CapCut. Việc lưu dữ liệu bắt đầu ngay khi dựng, việc tạo dự án CapCut bắt đầu khi người dùng yêu cầu.
+
+- Lưu media gốc, đường dẫn có thể relink, SHA-256, font và tài nguyên hiệu ứng. Ghi canvas, fps dạng phân số, đơn vị thời gian và hệ tọa độ rõ ràng. Căn điểm cắt theo frame, giữ phép đổi sang microgiây nhất quán.
+- Lưu từng clip với source in/out, thời gian timeline, track, thứ tự chồng, tốc độ, transform, crop, mask, opacity, transition, animation và keyframe, kèm easing và hệ quy chiếu thời gian. Giữ foreground/nền riêng nếu có tách người.
+- Lưu chữ dưới dạng dữ liệu chỉnh sửa gồm nội dung, ngắt dòng, range UTF-16, font chính xác, cỡ, căn lề, vị trí, gradient có màu/điểm dừng/hướng, viền, bóng, nền, nhịp nhấn từ và chuyển động. Giữ thoại, nhạc, SFX thành nguồn riêng với source range, volume, fade và đường ducking.
+- Render MP4 từ chính phiên bản manifest đó. Lưu lệnh/preset render, phiên bản công cụ và cache theo hash nguồn + tham số. Nếu hiệu ứng phải render sẵn, giữ clip trung gian, nguồn và công thức tạo lại, đánh dấu rõ phần đã gộp. Giữ hình sạch và dữ liệu chữ riêng.
+- Mỗi MP4 giao duyệt phải gắn với đúng snapshot manifest, danh sách hash tài nguyên và hash MP4. Khi sửa, tạo phiên bản mới. Khi người dùng duyệt “ok”, ghi nhận chính phiên bản MP4 được duyệt và snapshot tương ứng, giữ snapshot đó để xuất CapCut. Chưa có xác nhận thì không tự ghi đã duyệt.
+
+Khi người dùng yêu cầu CapCut sau duyệt, dùng snapshot đã duyệt để ánh xạ các lớp sang CapCut qua skill choi-code-to-capcut. Tái sử dụng media, cache và thông số đã kiểm chứng. Nếu thiếu dữ liệu, tìm lại source/script/cache trước và chỉ khôi phục phần thiếu. Không mặc định phân tích ngược MP4 hoặc dựng lại toàn timeline. Lưu dữ liệu đầy đủ giúp giảm công việc chuyển đổi, nhưng các hiệu ứng chưa được CapCut hỗ trợ vẫn cần ánh xạ hoặc render riêng và ghi rõ giới hạn.
+
 ## Nhanh hơn và tiết kiệm token
 
 - Lập inventory bằng ffprobe, transcript và style profile một lần; lưu kết quả cạnh dự án.
